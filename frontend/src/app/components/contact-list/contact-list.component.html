@@ -1,0 +1,98 @@
+<div class="contact-list">
+  <div class="list-header">
+    <h2>Служебные телефоны</h2>
+    <button (click)="goToCreate()" class="btn btn-primary">+ Добавить контакт</button>
+  </div>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      placeholder="Поиск по всем полям..."
+      (keyup.enter)="onSearch()"
+      class="search-input">
+    <button (click)="onSearch()" class="btn btn-primary">Найти</button>
+    <button (click)="searchTerm = ''; loadContacts()" class="btn btn-secondary">Сбросить</button>
+  </div>
+
+  <div class="contacts-table" *ngIf="contacts.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Предприятие</th>
+          <th>Подразделение</th>
+          <th>Отдел/группа</th>
+          <th>ФИО/Служба</th>
+          <th>Должность</th>
+          <th>Корп. внутр.</th>
+          <th>Внутр. по пред.</th>
+          <th>Служебные телефоны</th>
+          <th>Email</th>
+          <th>Адрес установки</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let contact of contacts">
+          <td>{{ contact.enterprise }}</td>
+          <td>{{ contact.subdivision || '-' }}</td>
+          <td>{{ contact.department || '-' }}</td>
+          <td>
+            <div class="name-cell">
+              <strong>{{ contact.full_name }}</strong>
+              <div *ngIf="contact.service" class="service-info">{{ contact.service }}</div>
+            </div>
+          </td>
+          <td>{{ contact.position || '-' }}</td>
+          <td>{{ contact.corp_internal || '-' }}</td>
+          <td>{{ contact.internal_enterprise || '-' }}</td>
+          <td>
+            <div *ngIf="hasServicePhones(contact)" class="service-phones">
+              <div *ngFor="let sp of contact.service_phones" class="phone-item">
+                <span class="phone-number">{{ sp.phone || '-' }}</span>
+                <span *ngIf="sp.fax" class="phone-detail">Факс: {{ sp.fax }}</span>
+                <span *ngIf="sp.modem" class="phone-detail">Модем: {{ sp.modem }}</span>
+                <span *ngIf="sp.mg" class="phone-detail">М/г: {{ sp.mg }}</span>
+              </div>
+            </div>
+            <span *ngIf="!hasServicePhones(contact)">-</span>
+          </td>
+          <td>{{ contact.email || '-' }}</td>
+          <td>{{ contact.installation_address || '-' }}</td>
+          <td class="actions">
+            <button
+              (click)="goToEdit(contact.id!)"
+              class="btn btn-edit">
+              Редактировать
+            </button>
+            <button
+              (click)="deleteContact(contact.id!)"
+              class="btn btn-delete">
+              Удалить
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="contacts.length === 0" class="no-contacts">
+    <p>Контакты не найдены</p>
+  </div>
+
+  <div class="pagination">
+    <button
+      (click)="onPageChange(currentPage - 1)"
+      [disabled]="currentPage === 1"
+      class="btn btn-secondary">
+      Назад
+    </button>
+    <span>Страница {{ currentPage }}</span>
+    <button
+      (click)="onPageChange(currentPage + 1)"
+      [disabled]="contacts.length < itemsPerPage"
+      class="btn btn-secondary">
+      Вперед
+    </button>
+  </div>
+</div>

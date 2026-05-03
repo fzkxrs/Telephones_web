@@ -1,0 +1,106 @@
+<div class="contact-form">
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+
+        <fieldset>
+            <legend>Служебные телефоны</legend>
+            <div formArrayName="servicePhones">
+                <div *ngFor="let phone of servicePhones.controls; let i = index" [formGroupName]="i" class="phone-row">
+                    <div class="form-group">
+                        <label [for]="'fax_' + i">Факс</label>
+                        <input
+                                [id]="'fax_' + i"
+                                type="text"
+                                formControlName="fax"
+                                class="form-control"
+                                placeholder="Факс">
+                    </div>
+
+                    <div class="form-group">
+                        <label [for]="'modem_' + i">Модем</label>
+                        <input
+                                [id]="'modem_' + i"
+                                type="text"
+                                formControlName="modem"
+                                class="form-control"
+                                placeholder="Модем">
+                    </div>
+
+                    <div class="form-group">
+                        <label [for]="'mg_' + i">М/г</label>
+                        <input
+                                [id]="'mg_' + i"
+                                type="text"
+                                formControlName="mg"
+                                class="form-control"
+                                placeholder="Междугородний">
+                    </div>
+
+                    <div class="form-group action-group">
+                        <label>&nbsp;</label>
+                        <button
+                                type="button"
+                                (click)="removeServicePhone(i)"
+                                class="btn btn-delete"
+                                *ngIf="servicePhones.length > 1">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button
+                    type="button"
+                    (click)="addServicePhone()"
+                    class="btn btn-secondary">
+                + Добавить служебный телефон
+            </button>
+        </fieldset>
+
+        <fieldset>
+            <legend>Прочее</legend>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                        id="email"
+                        type="email"
+                        formControlName="email"
+                        class="form-control"
+                        placeholder="Введите email">
+            </div>
+
+            <div class="form-group">
+                <label for="installation_address">Адрес установки</label>
+                <input
+                        id="installation_address"
+                        type="text"
+                        formControlName="installation_address"
+                        class="form-control"
+                        placeholder="Введите адрес установки">
+            </div>
+
+            <div class="form-group">
+                <label for="profile_image">Картинка профиля (Base64)</label>
+                <textarea
+                        id="profile_image"
+                        formControlName="profile_image"
+                        class="form-control"
+                        rows="3"
+                        placeholder="Base64 изображение профиля"></textarea>
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <button
+                    type="submit"
+                    [disabled]="contactForm.invalid"
+                    class="btn btn-primary">
+                {{ isEditMode ? 'Обновить' : 'Создать' }}
+            </button>
+            <button
+                    type="button"
+                    routerLink="/contacts"
+                    class="btn btn-secondary">
+                Отмена
+            </button>
+        </div>
+    </form>
+</div>
